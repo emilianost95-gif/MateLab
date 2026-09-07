@@ -1,0 +1,264 @@
+/* ------------------------------------------------------------------
+   MateLab · componentes reutilizables
+   ------------------------------------------------------------------ */
+
+/* ================= botones ================= */
+.btn {
+  font-family: var(--font-display); font-weight: 600; font-size: .92rem;
+  padding: 9px 16px; border-radius: var(--r-sm); cursor: pointer;
+  border: 1px solid var(--rule-strong); background: var(--surface);
+  color: var(--ink); line-height: 1.2;
+  display: inline-flex; align-items: center; gap: var(--s2);
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.btn:hover { background: var(--surface-2); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn[disabled]:hover { background: var(--surface); }
+
+.btn-primary { background: var(--exp); border-color: var(--exp); color: #fff; }
+.btn-primary:hover { background: var(--exp); filter: brightness(1.08); }
+.btn-log { background: var(--log); border-color: var(--log); color: #fff; }
+.btn-log:hover { filter: brightness(1.08); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
+.btn-sm { font-size: .82rem; padding: 6px 11px; }
+
+.chip {
+  font-family: var(--font-mono); font-size: 11px; padding: 5px 10px;
+  border-radius: var(--r-sm); cursor: pointer; line-height: 1.3;
+  background: var(--paper); color: var(--ink-2);
+  border: 1px solid var(--rule-strong);
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.chip:hover { background: var(--surface-2); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--exp); border-color: var(--exp); color: #fff; }
+.logtone .chip[aria-pressed="true"] { background: var(--log); border-color: var(--log); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s1) 6px; }
+
+/* ================= badges ================= */
+.badge {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; font-weight: 500;
+  padding: 3px 7px; border-radius: 4px; white-space: nowrap;
+  background: var(--surface-2); color: var(--ink-2);
+}
+.badge-exp { background: var(--exp-soft); color: var(--exp); }
+.badge-log { background: var(--log-soft); color: var(--log); }
+.badge-ok  { background: var(--ok-soft);  color: var(--ok); }
+.badge-bad { background: var(--bad-soft); color: var(--bad); }
+
+/* ================= notas / callouts ================= */
+.note {
+  border-left: 2.5px solid var(--rule-strong);
+  padding: 2px 0 2px var(--s5); margin: var(--s5) 0;
+  color: var(--ink-2); max-width: 64ch;
+}
+.note > .tag {
+  display: block; font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: .14em; text-transform: uppercase; font-weight: 500;
+  margin-bottom: var(--s1); color: var(--ink-3);
+}
+.note p { max-width: none; }
+.note p:last-child { margin-bottom: 0; }
+.note-key  { border-left-color: var(--exp); }
+.note-key > .tag { color: var(--exp); }
+.note-log  { border-left-color: var(--log); }
+.note-log > .tag { color: var(--log); }
+.note-warn { border-left-color: var(--warn); }
+.note-warn > .tag { color: var(--warn); }
+
+/* ================= tablas ================= */
+.tw {
+  overflow-x: auto; margin: var(--s5) 0; border: 1px solid var(--rule);
+  border-radius: var(--r); background: var(--surface);
+}
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td {
+  padding: 9px 14px; text-align: left;
+  border-bottom: 1px solid var(--rule); white-space: nowrap;
+}
+thead th {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3); font-weight: 500;
+  background: var(--surface-2);
+}
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+tbody th { font-weight: 600; font-family: var(--font-mono); font-size: .84rem; }
+td.num, th.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+td.wrap { white-space: normal; }
+caption {
+  padding: 9px 14px; font-size: .82rem; color: var(--ink-2);
+  text-align: left; border-bottom: 1px solid var(--rule);
+}
+
+/* ================= panel de laboratorio ================= */
+.panel {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--r-lg); margin: var(--s6) 0; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.panel-head {
+  padding: 15px 20px 13px; border-bottom: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: var(--s4); flex-wrap: wrap;
+}
+.panel-head h4 { margin: 0; font-size: .98rem; }
+.panel-head .hint {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.panel-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(238px, .75fr); }
+.canvas-wrap { position: relative; padding: 14px; border-right: 1px solid var(--rule); }
+.controls { padding: 18px 20px; display: flex; flex-direction: column; gap: 15px; }
+
+@media (max-width: 860px) {
+  .panel-body { grid-template-columns: 1fr; }
+  .canvas-wrap { border-right: none; border-bottom: 1px solid var(--rule); }
+}
+
+/* ---- sliders ---- */
+.ctl { display: flex; flex-direction: column; gap: var(--s1); }
+.ctl-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
+.ctl label {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--ink-2);
+}
+.ctl output {
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 20px; background: transparent; cursor: pointer; margin: 0;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px; background: var(--rule-strong); border-radius: 2px;
+}
+input[type="range"]::-moz-range-track {
+  height: 3px; background: var(--rule-strong); border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--exp); margin-top: -6px; border: 2px solid var(--surface);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--exp); border: 2px solid var(--surface);
+}
+.logtone input[type="range"]::-webkit-slider-thumb { background: var(--log); }
+.logtone input[type="range"]::-moz-range-thumb { background: var(--log); }
+
+/* ---- lectura de valores ---- */
+.readout {
+  border-top: 1px solid var(--rule); padding-top: 14px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.readout .r { display: flex; justify-content: space-between; gap: var(--s3); align-items: baseline; }
+.readout .r > span:first-child {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.readout .r > span:last-child {
+  font-family: var(--font-mono); font-weight: 600; font-size: 12.5px;
+  font-variant-numeric: tabular-nums; text-align: right;
+}
+.readout .r > span:last-child.bd {
+  font-family: var(--font-body); font-size: 14.5px; white-space: nowrap;
+}
+.readout .r > span:last-child sup { font-size: .68em; vertical-align: .5em; line-height: 0; }
+.readout .r > span:last-child sub { font-size: .68em; vertical-align: -.25em; line-height: 0; }
+.readout .sep { border-top: 1px dashed var(--rule); padding-top: var(--s2); }
+
+/* ---- leyenda ---- */
+.legend {
+  display: flex; flex-wrap: wrap; gap: var(--s4);
+  padding: 0 20px 16px; font-size: .82rem; color: var(--ink-2);
+}
+.legend .k {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11.5px;
+}
+.legend .sw { width: 15px; height: 2.5px; border-radius: 2px; flex: none; }
+.legend .sw-dash {
+  background: repeating-linear-gradient(90deg, var(--ink-3) 0 4px, transparent 4px 7px);
+}
+.legend sub { font-size: .72em; vertical-align: -.22em; line-height: 0; }
+.legend sup { font-size: .72em; vertical-align: .45em; line-height: 0; }
+
+/* ================= ejercicio resuelto ================= */
+.ex {
+  margin: var(--s5) 0; border: 1px solid var(--rule);
+  border-radius: var(--r-lg); background: var(--surface); overflow: hidden;
+}
+.ex-head {
+  padding: 13px 18px; border-bottom: 1px solid var(--rule);
+  background: var(--surface-2);
+  display: flex; gap: var(--s3); align-items: baseline; flex-wrap: wrap;
+}
+.ex-head .kind {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--exp); font-weight: 600; flex: none;
+}
+.ex-logtone .ex-head .kind { color: var(--log); }
+.ex-head .st { font-family: var(--font-display); font-weight: 600; font-size: .95rem; }
+.ex-head .src {
+  margin-left: auto; font-family: var(--font-mono); font-size: 10px;
+  color: var(--ink-3); letter-spacing: .05em;
+}
+
+.steps { list-style: none; margin: 0; padding: 6px 0; counter-reset: s; max-width: none; }
+.steps li {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, .85fr);
+  gap: var(--s4); align-items: baseline; padding: 9px 18px; margin: 0;
+  counter-increment: s; border-bottom: 1px dashed var(--rule);
+}
+.steps li:last-child { border-bottom: none; }
+.steps li::before {
+  content: counter(s); font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--ink-3); padding-top: .15em;
+}
+.steps .op { font-size: 1.02rem; overflow-x: auto; }
+.steps .why { font-size: .8rem; color: var(--ink-2); line-height: 1.45; }
+.steps li.final { background: var(--exp-soft); }
+.steps li.final .op { font-weight: 600; color: var(--exp); }
+.ex-logtone .steps li.final { background: var(--log-soft); }
+.ex-logtone .steps li.final .op { color: var(--log); }
+.steps li.check { background: var(--hint-soft); }
+.steps li.check .op { color: var(--warn); }
+
+@media (max-width: 640px) {
+  .steps li { grid-template-columns: 22px minmax(0, 1fr); gap: var(--s2); }
+  .steps li .why { grid-column: 2; }
+}
+
+/* ================= el círculo del logaritmo ================= */
+.circle-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .62fr); }
+.circle-stage {
+  padding: var(--s6) var(--s5); display: flex; flex-direction: column;
+  align-items: center; gap: var(--s5); border-right: 1px solid var(--rule);
+}
+@media (max-width: 780px) {
+  .circle-demo { grid-template-columns: 1fr; }
+  .circle-stage { border-right: none; border-bottom: 1px solid var(--rule); }
+}
+.circ-eq {
+  font-family: var(--font-body); font-size: 1.85rem;
+  display: flex; align-items: center; gap: .3em;
+  flex-wrap: wrap; justify-content: center; line-height: 1.3;
+}
+@media (max-width: 480px) { .circ-eq { font-size: 1.45rem; } }
+.circ-eq sup { font-size: .62em; vertical-align: .5em; line-height: 0; }
+.circ-eq sub { font-size: .62em; vertical-align: -.25em; line-height: 0; }
+.slot {
+  display: inline-block; border-bottom: 2.5px solid var(--log);
+  padding: 0 .16em; color: var(--log); font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.slot.b { border-bottom-color: var(--exp); color: var(--exp); }
+.arrow-note {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-2);
+  text-align: center; max-width: 36ch; line-height: 1.65; margin: 0;
+}
+.arrow-note b { color: var(--ink); font-weight: 600; }

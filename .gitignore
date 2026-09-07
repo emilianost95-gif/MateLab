@@ -1,0 +1,15 @@
+# dependencias
+node_modules/
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# editores
+.vscode/
+.idea/
+*.swp
+
+# logs
+*.log
+npm-debug.log*
