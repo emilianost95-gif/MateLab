@@ -73,7 +73,8 @@ function construirChrome() {
     el('div.inner', {}, [
       el('span', { html: 'MateLab · funciones exponenciales y logarítmicas' }),
       el('span', { html: 'Material: Cartillas 3, 4 y 5 de Matemática III (2026)' }),
-      el('span', { html: 'Tu progreso se guarda sólo en este navegador' })
+      el('span', { html: 'Tu progreso se guarda sólo en este navegador' }),
+      el('span.firma-autor', { text: '© 2026 Emiliano Santo Tomás' })
     ])
   ]);
 
