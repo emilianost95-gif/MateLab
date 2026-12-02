@@ -10,7 +10,7 @@
  * caché viejo y lo borra en el activate.
  */
 
-const VERSION = 'matelab-v1';
+const VERSION = 'matelab-v2';
 const CACHE_APP = `${VERSION}-app`;
 const CACHE_FUENTES = `${VERSION}-fuentes`;
 
